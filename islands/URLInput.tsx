@@ -79,12 +79,14 @@ export default function URLInput() {
 
   return (
     <div>
-      {/* <label
+      {
+        /* <label
         htmlFor="url"
         className="block text-xs font-medium text-gray-700"
       >
         Enter URL
-      </label> */}
+      </label> */
+      }
       <input
         type="url"
         name="url"

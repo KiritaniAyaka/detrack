@@ -15,7 +15,9 @@ export const bossZhipinCleaner: RuleProcessor = {
   should: (url) => url.hostname.endsWith("zhipin.com"),
   process: (url) => {
     if (url.pathname.startsWith(SHARE_URL_PREFIX)) {
-      const jobId = url.pathname.substring(SHARE_URL_PREFIX.length).match(/\w+/);
+      const jobId = url.pathname.substring(SHARE_URL_PREFIX.length).match(
+        /\w+/,
+      );
       if (!jobId) {
         logger.warn("Could not extract job id from share url", url);
         return url;

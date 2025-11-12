@@ -1,12 +1,15 @@
-import { FreshContext, Handlers } from "$fresh/server.ts";
+import { FreshContext } from "fresh";
 import { cleanURL, URLCleanerError } from "@/cleaner/index.ts";
 import URLInput from "@/islands/URLInput.tsx";
 import Button from "../components/button.tsx";
 import RightArrow from "../components/icons/right-arrow.tsx";
 import CheckCircle from "../components/icons/check-circle.tsx";
+import { Handlers } from "fresh/compat";
 
 export const handler: Handlers = {
-  POST: async (req: Request, ctx: FreshContext) => {
+  POST: async (ctx: FreshContext) => {
+    const req = ctx.req;
+
     try {
       const formData = await req.formData();
       const url = formData.get("url")?.toString();

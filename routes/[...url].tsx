@@ -1,15 +1,18 @@
 import { cleanURL, URLCleanerError } from "../cleaner/index.ts";
-import { FreshContext, Handlers, PageProps } from "$fresh/server.ts";
-import { Head } from "$fresh/runtime.ts";
+import { FreshContext, PageProps } from "fresh";
+import { Head } from "fresh/runtime";
 import Home from "../components/icons/home.tsx";
 import Button from "../components/button.tsx";
+import { Handlers } from "fresh/compat";
 
 interface ErrorData {
   error: string;
 }
 
 export const handler: Handlers = {
-  GET: async (req: Request, ctx: FreshContext) => {
+  GET: async (ctx: FreshContext) => {
+    const req = ctx.req;
+
     try {
       const fullUrl = new URL(req.url);
       const url = fullUrl.pathname.substring(1) + fullUrl.search;

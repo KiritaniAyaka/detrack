@@ -14,45 +14,48 @@ export default function Background() {
   useEffect(() => {
     const animate = () => {
       const time = Date.now() * 0.001; // Convert to seconds
-      
+
       // Back circle animation - slowest, largest movement (background layer)
       if (backCircleRef.current) {
         const x = Math.sin(time * 0.15) * 50;
         const y = Math.cos(time * 0.2) * 40;
         const scale = 1 + Math.sin(time * 0.25) * 0.08;
         const opacity = 0.2 + Math.sin(time * 0.3) * 0.05;
-        
-        backCircleRef.current.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+
+        backCircleRef.current.style.transform =
+          `translate(${x}px, ${y}px) scale(${scale})`;
         backCircleRef.current.style.opacity = opacity.toString();
       }
-      
+
       // Middle circle animation - medium speed (middle layer)
       if (midCircleRef.current) {
         const x = Math.cos(time * 0.3) * 35;
         const y = Math.sin(time * 0.35) * 25;
         const scale = 1 + Math.cos(time * 0.4) * 0.15;
         const opacity = 0.3 + Math.sin(time * 0.5) * 0.1;
-        
-        midCircleRef.current.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+
+        midCircleRef.current.style.transform =
+          `translate(${x}px, ${y}px) scale(${scale})`;
         midCircleRef.current.style.opacity = opacity.toString();
       }
-      
+
       // Front circle animation - fastest, smallest movement (foreground layer)
       if (frontCircleRef.current) {
         const x = Math.cos(time * 0.5) * 25;
         const y = Math.sin(time * 0.4) * 30;
         const scale = 1 + Math.cos(time * 0.6) * 0.2;
         const opacity = 0.35 + Math.cos(time * 0.7) * 0.15;
-        
-        frontCircleRef.current.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+
+        frontCircleRef.current.style.transform =
+          `translate(${x}px, ${y}px) scale(${scale})`;
         frontCircleRef.current.style.opacity = opacity.toString();
       }
-      
+
       animationRef.current = requestAnimationFrame(animate);
     };
 
     animationRef.current = requestAnimationFrame(animate);
-    
+
     return () => {
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
@@ -76,7 +79,7 @@ export default function Background() {
           zIndex: -3,
         }}
       />
-      
+
       {/* Middle layer - medium teal circle */}
       <div
         ref={midCircleRef}
@@ -91,7 +94,7 @@ export default function Background() {
           zIndex: -2,
         }}
       />
-      
+
       {/* Foreground layer - medium blue circle */}
       <div
         ref={frontCircleRef}
@@ -106,11 +109,11 @@ export default function Background() {
           zIndex: -1,
         }}
       />
-      
+
       {/* Blur overlay - applies backdrop-filter to blur all circles behind it */}
-      <div 
+      <div
         className="absolute inset-0 pointer-events-none"
-        style={{ 
+        style={{
           backdropFilter: "blur(100px)",
           WebkitBackdropFilter: "blur(100px)",
           zIndex: 0,

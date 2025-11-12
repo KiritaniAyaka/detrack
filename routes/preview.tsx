@@ -1,16 +1,18 @@
-import { FreshContext, Handlers, PageProps } from "$fresh/server.ts";
-import { Head } from "$fresh/runtime.ts";
+import { FreshContext, PageProps } from "fresh";
+import { Head } from "fresh/runtime";
 import CopyButton from "../islands/CopyButton.tsx";
 import BackArrow from "../components/icons/back-arrow.tsx";
 import Button from "../components/button.tsx";
 import RightArrow from "../components/icons/right-arrow.tsx";
+import { Handlers } from "fresh/compat";
 
 interface PreviewData {
   result: string;
 }
 
 export const handler: Handlers = {
-  GET: (req: Request, ctx: FreshContext) => {
+  GET: (ctx: FreshContext) => {
+    const req = ctx.req;
     const url = new URL(req.url);
     const result = url.searchParams.get("result");
 
