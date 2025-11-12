@@ -1,17 +1,16 @@
-import { FreshContext, PageProps } from "fresh";
 import { Head } from "fresh/runtime";
 import CopyButton from "../islands/CopyButton.tsx";
 import BackArrow from "../components/icons/back-arrow.tsx";
 import Button from "../components/button.tsx";
 import RightArrow from "../components/icons/right-arrow.tsx";
-import { Handlers } from "fresh/compat";
+import { define } from "../utils.ts";
 
 interface PreviewData {
   result: string;
 }
 
-export const handler: Handlers = {
-  GET: (ctx: FreshContext) => {
+export const handler = define.handlers({
+  GET: (ctx) => {
     const req = ctx.req;
     const url = new URL(req.url);
     const result = url.searchParams.get("result");
@@ -20,12 +19,11 @@ export const handler: Handlers = {
       return Response.redirect(new URL("/", req.url));
     }
 
-    return ctx.render({ result });
+    return ctx.render(<PreviewPage result={result} />);
   },
-};
+});
 
-export default function PreviewPage(props: PageProps<PreviewData>) {
-  const { result } = props.data;
+function PreviewPage({ result }: PreviewData) {
 
   return (
     <>

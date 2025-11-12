@@ -1,7 +1,7 @@
-import { type PageProps } from "fresh";
 import Background from "../islands/Background.tsx";
+import { define } from "../utils.ts";
 
-export default function App({ Component }: PageProps) {
+export default define.page(function App({ Component }) {
   return (
     <html>
       <head>
@@ -16,4 +16,4 @@ export default function App({ Component }: PageProps) {
       </body>
     </html>
   );
-}
+});
