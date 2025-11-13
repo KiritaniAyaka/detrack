@@ -51,7 +51,7 @@ export default function UrlPage({ error }: { error?: string }) {
               <div class="mb-10 p-5 bg-rose-100/60 backdrop-blur-xl rounded-2xl border border-rose-200/40 shadow-md max-w-lg mx-auto">
                 <div class="flex items-center gap-3 mb-2">
                   <svg
-                    class="w-5 h-5 text-rose-500 flex-shrink-0"
+                    class="w-5 h-5 text-rose-500 shrink-0"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
