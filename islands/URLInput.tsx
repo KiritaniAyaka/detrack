@@ -49,7 +49,7 @@ function DetectedUrlItem({ url, onClick }: DetectedUrlItemProps) {
       className="my-2 flex items-center bg-white/60 backdrop-blur-xl border border-gray-200 rounded-2xl cursor-pointer select-none px-6 py-4 shadow-md hover:shadow-lg transition-shadow animate-fade-in"
       onClick={onClick}
     >
-      <div className="flex-shrink-0 mr-3">
+      <div className="shrink-0 mr-3">
         <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -79,12 +79,14 @@ export default function URLInput() {
 
   return (
     <div>
-      {/* <label
+      {
+        /* <label
         htmlFor="url"
         className="block text-xs font-medium text-gray-700"
       >
         Enter URL
-      </label> */}
+      </label> */
+      }
       <input
         type="url"
         name="url"

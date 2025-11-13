@@ -1,15 +1,13 @@
+import { define } from "../utils.ts";
 import { cleanURL, URLCleanerError } from "../cleaner/index.ts";
-import { FreshContext, Handlers, PageProps } from "$fresh/server.ts";
-import { Head } from "$fresh/runtime.ts";
+import { Head } from "fresh/runtime";
 import Home from "../components/icons/home.tsx";
 import Button from "../components/button.tsx";
 
-interface ErrorData {
-  error: string;
-}
+export const handler = define.handlers({
+  GET: async (ctx) => {
+    const req = ctx.req;
 
-export const handler: Handlers = {
-  GET: async (req: Request, ctx: FreshContext) => {
     try {
       const fullUrl = new URL(req.url);
       const url = fullUrl.pathname.substring(1) + fullUrl.search;
@@ -23,14 +21,16 @@ export const handler: Handlers = {
       });
     } catch (error) {
       if (error instanceof URLCleanerError) {
-        return ctx.render({ error: error.message });
+        console.error(error.message);
+        return ctx.render(<UrlPage error={error.message} />);
       }
-      return ctx.render({ error: "An unexpected error occurred" });
+      console.error("An unexpected error occurred", error);
+      return ctx.render(<UrlPage error="An unexpected error occurred" />);
     }
   },
-};
+});
 
-export default function UrlPage(props: PageProps<ErrorData>) {
+function UrlPage({ error }: { error?: string }) {
   return (
     <>
       <Head>
@@ -47,11 +47,11 @@ export default function UrlPage(props: PageProps<ErrorData>) {
               format and try again.
             </p>
 
-            {props?.data?.error && (
+            {error && (
               <div class="mb-10 p-5 bg-rose-100/60 backdrop-blur-xl rounded-2xl border border-rose-200/40 shadow-md max-w-lg mx-auto">
                 <div class="flex items-center gap-3 mb-2">
                   <svg
-                    class="w-5 h-5 text-rose-500 flex-shrink-0"
+                    class="w-5 h-5 text-rose-500 shrink-0"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -66,7 +66,7 @@ export default function UrlPage(props: PageProps<ErrorData>) {
                   <h3 class="text-rose-600 font-semibold">Error Details</h3>
                 </div>
                 <p class="text-rose-700 text-sm leading-relaxed text-left pl-8">
-                  {props.data.error}
+                  {error}
                 </p>
               </div>
             )}

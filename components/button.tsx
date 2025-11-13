@@ -1,11 +1,11 @@
-import { ComponentChild, JSX } from "preact";
+import { ButtonHTMLAttributes, ComponentChild, HTMLAttributes } from "preact";
 import clsx from "clsx";
 
 type AnchorButtonProps = {
   href: string;
-} & JSX.HTMLAttributes<HTMLAnchorElement>;
+} & HTMLAttributes<HTMLAnchorElement>;
 
-type ButtonButtonProps = JSX.HTMLAttributes<HTMLButtonElement>;
+type ButtonButtonProps = ButtonHTMLAttributes<HTMLButtonElement>;
 
 export type ButtonProps = (AnchorButtonProps | ButtonButtonProps) & {
   color: string;

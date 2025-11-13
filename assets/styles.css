@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@plugin "@tailwindcss/forms";
+
+@source "../routes/**/*.{ts,tsx,js,jsx}";
+@source "../islands/**/*.{ts,tsx,js,jsx}";
+@source "../components/**/*.{ts,tsx,js,jsx}";
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(10px) }
+  100% { opacity: 1; transform: translateY(0) }
+}
+
+@utility animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}

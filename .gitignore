@@ -7,8 +7,9 @@
 
 # Fresh build directory
 _fresh/
-# npm dependencies
+# npm + other dependencies
 node_modules/
+vendor/
 
 # Deno KV
 *.db

@@ -1,19 +1,23 @@
-import { FreshContext, Handlers } from "$fresh/server.ts";
-import { cleanURL, URLCleanerError } from "@/cleaner/index.ts";
+import { define } from "../utils.ts";
+import { cleanURL } from "@/cleaner/index.ts";
 import URLInput from "@/islands/URLInput.tsx";
 import Button from "../components/button.tsx";
 import RightArrow from "../components/icons/right-arrow.tsx";
 import CheckCircle from "../components/icons/check-circle.tsx";
+import { URLCleanerError } from "../cleaner/error.ts";
 
-export const handler: Handlers = {
-  POST: async (req: Request, ctx: FreshContext) => {
+export const handler = define.handlers({
+  POST: async (ctx) => {
+    const req = ctx.req;
+
     try {
       const formData = await req.formData();
       const url = formData.get("url")?.toString();
       const action = formData.get("action")?.toString();
 
       if (!url) {
-        return ctx.render({ error: "No URL provided" });
+        console.error("No URL provided");
+        return ctx.render(<Home />);
       }
 
       const cleanedUrl = await cleanURL(url);
@@ -33,12 +37,14 @@ export const handler: Handlers = {
       });
     } catch (error) {
       if (error instanceof URLCleanerError) {
-        return ctx.render({ error: error.message });
+        console.error(error.message);
+      } else {
+        console.error("An unknown error occurred", error);
       }
-      return ctx.render({ error: "An unexpected error occurred" });
+      return ctx.render(<Home />);
     }
   },
-};
+});
 
 export default function Home() {
   return (
