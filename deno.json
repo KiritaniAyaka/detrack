@@ -62,5 +62,5 @@
       "vite/client"
     ]
   },
-  "nodeModulesDir": "auto"
+  "nodeModulesDir": "manual"
 }
