@@ -24,7 +24,6 @@ export const handler = define.handlers({
 });
 
 function PreviewPage({ result }: PreviewData) {
-
   return (
     <>
       <Head>

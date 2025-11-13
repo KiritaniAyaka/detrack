@@ -7,9 +7,6 @@ import CheckCircle from "../components/icons/check-circle.tsx";
 import { URLCleanerError } from "../cleaner/error.ts";
 
 export const handler = define.handlers({
-  GET: (ctx) => {
-    return ctx.render(<Home />);
-  },
   POST: async (ctx) => {
     const req = ctx.req;
 

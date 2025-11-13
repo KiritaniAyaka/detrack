@@ -30,7 +30,7 @@ export const handler = define.handlers({
   },
 });
 
-export default function UrlPage({ error }: { error?: string }) {
+function UrlPage({ error }: { error?: string }) {
   return (
     <>
       <Head>
